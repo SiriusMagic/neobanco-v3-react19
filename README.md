@@ -36,7 +36,7 @@ yarn test       # 14 pruebas de la lógica: transferencias, tarjetas desechables
 yarn test:e2e   # abre la app en Chromium, carga datos de ejemplo y recorre las 9 páginas sin errores
 ```
 
-GitHub las ejecuta en cada cambio (`.github/workflows/pruebas.yml`). Las actualizaciones menores de Dependabot se fusionan solas cuando las pruebas pasan.
+GitHub las ejecuta en cada cambio (`.github/workflows/pruebas.yml`).
 
 ## Historial de versiones
 
