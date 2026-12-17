@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Neobanco</string>
+    <string name="login_title">Welcome to Neobanco</string>
+    <string name="email_label">Email</string>
+    <string name="password_label">Password</string>
+    <string name="login_button">Login</string>
+    <string name="signup_button">Sign Up</string>
+    <string name="toggle_to_signup">Don\'t have an account? Sign Up</string>
+    <string name="toggle_to_login">Already have an account? Login</string>
+    <string name="loading">Loading...</string>
+    <string name="error_invalid_credentials">Invalid email or password</string>
+    <string name="dashboard_title">Dashboard</string>
+    <string name="balance_label">Available Balance</string>
+    <string name="transfers_title">Transfers</string>
+    <string name="history_title">Transaction History</string>
+    <string name="profile_title">Profile</string>
+    <string name="logout">Logout</string>
+</resources>
