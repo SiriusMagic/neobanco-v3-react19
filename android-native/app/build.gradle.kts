@@ -1,16 +1,7 @@
-import java.util.Properties
-
 plugins {
     id("com.android.application")
     kotlin("android")
     id("org.jetbrains.kotlin.plugin.compose")
-}
-
-val keystoreProperties = Properties().apply {
-    val keystoreFile = rootProject.file("keystore/keystore.properties")
-    if (keystoreFile.exists()) {
-        load(keystoreFile.inputStream())
-    }
 }
 
 android {
@@ -21,8 +12,8 @@ android {
         applicationId = "com.zirakusa.neobanco"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.0.1"
+        versionCode = 3
+        versionName = "1.0.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -30,30 +21,13 @@ android {
         }
     }
 
-    signingConfigs {
-        if (keystoreProperties.isNotEmpty()) {
-            create("debugKeystore") {
-                storeFile = rootProject.file("${keystoreProperties["KEYSTORE_FILE"]}")
-                storePassword = keystoreProperties["KEYSTORE_PASSWORD"].toString()
-                keyAlias = keystoreProperties["KEY_ALIAS"].toString()
-                keyPassword = keystoreProperties["KEY_PASSWORD"].toString()
-            }
-        }
-    }
-
     buildTypes {
-        debug {
-            if (keystoreProperties.isNotEmpty()) {
-                signingConfig = signingConfigs.getByName("debugKeystore")
-            }
-        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            if (keystoreProperties.isNotEmpty()) {
-                signingConfig = signingConfigs.getByName("debugKeystore")
-            }
+            // Misma llave que el resto de la familia: la tienda solo instala APK con esa firma.
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
 
@@ -66,6 +40,14 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all {
+            it.systemProperty("robolectric.dependency.repo.url", "https://repo.maven.apache.org/maven2")
+            it.systemProperty("roborazzi.test.record", "true")
+        }
     }
 
     packaging {
@@ -86,6 +68,7 @@ dependencies {
     implementation("androidx.compose.ui:ui-graphics:1.6.8")
     implementation("androidx.compose.ui:ui-tooling-preview:1.6.8")
     implementation("androidx.compose.material3:material3:1.1.2")
+    implementation("androidx.compose.material:material-icons-extended:1.6.8")
     debugImplementation("androidx.compose.ui:ui-tooling:1.6.8")
     debugImplementation("androidx.compose.ui:ui-test-manifest:1.6.8")
 
@@ -104,6 +87,10 @@ dependencies {
 
     // Testing
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.robolectric:robolectric:4.18")
+    testImplementation("androidx.compose.ui:ui-test-junit4:1.6.8")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.79.0")
+    testImplementation("io.github.takahirom.roborazzi:roborazzi:1.79.0")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4:1.6.8")

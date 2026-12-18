@@ -13,7 +13,7 @@ class NeobancoRepository(context: Context) {
         "neobanco-db-v1",
         Context.MODE_PRIVATE
     )
-    private val gson = Gson()
+    private val gson = gsonConFechas()
 
     // StateFlows para observar cambios
     private val _usuarioState = MutableStateFlow<Usuario?>(null)
@@ -35,6 +35,7 @@ class NeobancoRepository(context: Context) {
     private fun cargarDatos() {
         _usuarioState.value = getUsuario() ?: crearUsuarioDefault()
         _tarjetasState.value = getTarjetas()
+        if (!prefs.contains("transacciones")) sembrarMovimientosDeEjemplo()
         _transaccionesState.value = getTransacciones()
         _bovedaState.value = getBoveda() ?: Boveda()
     }
@@ -50,8 +51,20 @@ class NeobancoRepository(context: Context) {
         _usuarioState.value = usuario
     }
 
+    // Versión de prueba: la primera vez se ven movimientos como en una cuenta real.
+    private fun sembrarMovimientosDeEjemplo() {
+        val hoy = java.time.LocalDate.now()
+        val ejemplo = listOf(
+            Transaccion(tipo = TipoTransaccion.EGRESO, monto = 45.20, descripcion = "Supermercado", fecha = hoy.atTime(14, 20)),
+            Transaccion(tipo = TipoTransaccion.INGRESO, monto = 150.0, descripcion = "Transferencia Recibida", fecha = hoy.minusDays(1).atTime(10, 5)),
+            Transaccion(tipo = TipoTransaccion.EGRESO, monto = 11.99, descripcion = "Suscripción Digital", fecha = hoy.minusDays(6).atTime(9, 0)),
+            Transaccion(tipo = TipoTransaccion.INGRESO, monto = 500.0, descripcion = "Bóveda Segura - Depósito", fecha = hoy.minusDays(8).atTime(18, 30)),
+        )
+        prefs.edit().putString("transacciones", gson.toJson(ejemplo)).apply()
+    }
+
     private fun crearUsuarioDefault(): Usuario {
-        val usuario = Usuario(nombre = "Usuario Neobanco", email = "usuario@neobanco.local")
+        val usuario = Usuario(nombre = "Alex", email = "alex@neobanco.local")
         guardarUsuario(usuario)
         return usuario
     }
