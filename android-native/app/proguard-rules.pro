@@ -1,3 +1,1 @@
-# Gson lee y escribe estos modelos por reflexión.
--keepattributes Signature
--keep class com.zirakusa.neobanco.data.model.** { *; }
+# La app es un WebView con la web empaquetada; no necesita reglas propias.

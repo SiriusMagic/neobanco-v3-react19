@@ -88,3 +88,17 @@ En resumen: cualquiera puede usar, copiar, modificar y distribuir este código, 
 ## Seguridad
 
 ¿Encontraste una vulnerabilidad? Lee [`SECURITY.md`](./SECURITY.md) y repórtala de forma privada.
+
+## App Android
+
+La app Android (`android-native/`) es esta misma web empaquetada en el APK y abierta en un WebView, sin internet.
+Para generar el APK:
+
+```bash
+cd android-native
+./tools/copy-web.sh                 # compila frontend/ y lo copia a app/src/main/assets/web
+./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleRelease
+```
+
+El APK de cada versión se guarda como `android-native/Neobanco-<versión>.apk`; la Tienda de la familia lo toma de `main`.
+
