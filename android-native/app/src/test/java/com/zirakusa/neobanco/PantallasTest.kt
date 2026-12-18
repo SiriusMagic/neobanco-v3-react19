@@ -12,6 +12,7 @@ import com.zirakusa.neobanco.ui.viewmodel.NeobancoViewModel
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
@@ -48,5 +49,12 @@ class PantallasTest {
         regla.onNodeWithText("Historial").performClick()
         regla.onNodeWithText("Bóveda Segura - Depósito").assertExists()
         regla.onRoot().captureRoboImage("build/capturas/historial.png")
+    }
+
+    /** Arranque real: la actividad del manifiesto con su tema, como al tocar el icono. */
+    @Test fun laActividadPrincipalArranca() {
+        Robolectric.buildActivity(MainActivity::class.java).setup().use { control ->
+            check(!control.get().isFinishing) { "MainActivity se cerró al abrir" }
+        }
     }
 }
