@@ -1,15 +1,14 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { useState, useEffect } from 'react';
+import axios from '@/lib/localApi';
+import { toast } from '../components/ui/sonner';
 import { Card } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Badge } from '../components/ui/badge';
 import { ArrowLeft, DollarSign, Briefcase, Building2, AlertCircle } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '../components/ui/dialog';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const API = '/api';
 
 const Loans = () => {
   const [view, setView] = useState('menu'); // menu, microcredit, personal, business
@@ -21,8 +20,6 @@ const Loans = () => {
   const [customAmount, setCustomAmount] = useState('');
   const [cedula, setCedula] = useState('');
   const [error, setError] = useState('');
-  const [successDialog, setSuccessDialog] = useState(false);
-  const [successMessage, setSuccessMessage] = useState('');
 
   useEffect(() => {
     fetchData();
@@ -48,18 +45,17 @@ const Loans = () => {
   const handleLoanRequest = async (loanType, amount) => {
     try {
       setError('');
-      const response = await axios.post(`${API}/loans`, {
+      await axios.post(`${API}/loans`, {
         loan_type: loanType,
         amount: amount,
         cedula: loanType === 'personal' ? cedula : null
       });
       
-      setSuccessMessage(
+      toast.success(
         loanType === 'microcredit' 
           ? `¡Microcrédito aprobado! $${amount} estará disponible en tu cuenta.`
           : 'Solicitud enviada. Te contactaremos pronto.'
       );
-      setSuccessDialog(true);
       await fetchData();
       setView('menu');
       setSelectedAmount(null);
@@ -116,7 +112,7 @@ const Loans = () => {
         </div>
 
         {/* Current Plan Display */}
-        <Card className="p-4 bg-gradient-to-r from-[#FFD700] to-[#FFA500] text-white">
+        <Card className="p-4 bg-linear-to-r from-[#FFD700] to-[#FFA500] text-white">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm opacity-90">Plan Activo</p>
@@ -269,7 +265,7 @@ const Loans = () => {
             {predefinedAmounts.map((amount) => (
               <Button
                 key={amount}
-                variant={selectedAmount === amount ? 'default' : 'outline'}
+                variant={selectedAmount === amount ? 'default' : 'outline-solid'}
                 onClick={() => {
                   setSelectedAmount(amount);
                   setCustomAmount('');

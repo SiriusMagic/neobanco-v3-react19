@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { useState, useEffect } from 'react';
+import axios from '@/lib/localApi';
 import { Card } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
@@ -10,8 +10,7 @@ import { User, Lock, Smartphone, Bell, Palette, Globe, Shield, Trash2, CheckCirc
 import { toast } from '../components/ui/sonner';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../components/ui/dialog';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const API = '/api';
 
 const Profile = () => {
   const [profile, setProfile] = useState(null);
@@ -56,7 +55,7 @@ const Profile = () => {
       await axios.patch(`${API}/profile`, { [field]: value });
       toast.success('Perfil actualizado');
       fetchProfileData();
-    } catch (error) {
+    } catch {
       toast.error('Error al actualizar perfil');
     }
   };
@@ -66,7 +65,7 @@ const Profile = () => {
       await axios.post(`${API}/profile/toggle-2fa`);
       toast.success(profile.two_factor_enabled ? '2FA desactivado' : '2FA activado');
       fetchProfileData();
-    } catch (error) {
+    } catch {
       toast.error('Error al cambiar 2FA');
     }
   };
@@ -76,7 +75,7 @@ const Profile = () => {
       await axios.delete(`${API}/profile/devices/${deviceId}`);
       toast.success('Dispositivo revocado');
       fetchProfileData();
-    } catch (error) {
+    } catch {
       toast.error('Error al revocar dispositivo');
     }
   };
@@ -87,7 +86,7 @@ const Profile = () => {
       setSettings(newSettings);
       await axios.patch(`${API}/profile/settings`, newSettings);
       toast.success('Configuración actualizada');
-    } catch (error) {
+    } catch {
       toast.error('Error al actualizar configuración');
     }
   };
@@ -319,19 +318,19 @@ const Profile = () => {
                 <Label className="mb-2 block">Método de Alerta</Label>
                 <div className="grid grid-cols-3 gap-2">
                   <Button
-                    variant={settings.notificationMethod === 'push' ? 'default' : 'outline'}
+                    variant={settings.notificationMethod === 'push' ? 'default' : 'outline-solid'}
                     onClick={() => handleUpdateSettings('notificationMethod', 'push')}
                   >
                     Push
                   </Button>
                   <Button
-                    variant={settings.notificationMethod === 'email' ? 'default' : 'outline'}
+                    variant={settings.notificationMethod === 'email' ? 'default' : 'outline-solid'}
                     onClick={() => handleUpdateSettings('notificationMethod', 'email')}
                   >
                     Email
                   </Button>
                   <Button
-                    variant={settings.notificationMethod === 'sms' ? 'default' : 'outline'}
+                    variant={settings.notificationMethod === 'sms' ? 'default' : 'outline-solid'}
                     onClick={() => handleUpdateSettings('notificationMethod', 'sms')}
                   >
                     SMS

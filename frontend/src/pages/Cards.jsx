@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { useState, useEffect } from 'react';
+import axios from '@/lib/localApi';
 import CardItem from '../components/CardItem';
 import CardDetailPanel from '../components/CardDetailPanel';
 import { Button } from '../components/ui/button';
@@ -11,8 +11,7 @@ import { toast } from '../components/ui/sonner';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
 import { Card } from '../components/ui/card';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const API = '/api';
 
 const Cards = () => {
   const [cards, setCards] = useState([]);
@@ -81,7 +80,7 @@ const Cards = () => {
 
     setCreating(true);
     try {
-      const response = await axios.post(`${API}/cards/create-disposable`, {
+      await axios.post(`${API}/cards/create-disposable`, {
         brand: formData.brand,
         amount: parseFloat(formData.amount),
         holder_name: formData.holder_name || 'USUARIO AIRA',
@@ -171,7 +170,7 @@ const Cards = () => {
               {/* Create Card Module - Only for disposable */}
               <button
                 onClick={() => setShowCreateDialog(true)}
-                className="flex-shrink-0 w-[280px] sm:w-[320px] h-[180px] snap-center rounded-xl border-2 border-dashed border-gray-300 hover:border-gray-400 hover:bg-gray-50 transition-all flex flex-col items-center justify-center gap-2 group"
+                className="shrink-0 w-[280px] sm:w-[320px] h-[180px] snap-center rounded-xl border-2 border-dashed border-gray-300 hover:border-gray-400 hover:bg-gray-50 transition-all flex flex-col items-center justify-center gap-2 group"
                 data-testid="create-card-btn"
               >
                 <div className="w-12 h-12 rounded-full bg-gray-100 group-hover:bg-gray-200 flex items-center justify-center transition-colors">

@@ -1,12 +1,11 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from './ui/dialog';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 import { AlertCircle, CheckCircle, Gift } from 'lucide-react';
-import axios from 'axios';
+import axios from '@/lib/localApi';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const API = '/api';
 
 const RedeemDialog = ({ open, onClose, redemption, balance, onSuccess }) => {
   const [loading, setLoading] = useState(false);
@@ -116,7 +115,7 @@ const RedeemDialog = ({ open, onClose, redemption, balance, onSuccess }) => {
             {/* Error Message */}
             {error && (
               <div className="p-3 bg-red-50 border border-red-200 rounded-lg flex items-start gap-2">
-                <AlertCircle size={18} className="text-red-600 flex-shrink-0 mt-0.5" />
+                <AlertCircle size={18} className="text-red-600 shrink-0 mt-0.5" />
                 <p className="text-sm text-red-600">{error}</p>
               </div>
             )}

@@ -1,14 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Tabs, TabsList, TabsTrigger } from './ui/tabs';
 import { Plus, Minus } from 'lucide-react';
-import axios from 'axios';
+import axios from '@/lib/localApi';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const API = '/api';
 
 const GoalDetailPanel = ({ goal, onGoalUpdate }) => {
   const [historyData, setHistoryData] = useState([]);
@@ -216,7 +215,7 @@ const GoalDetailPanel = ({ goal, onGoalUpdate }) => {
                     })}
                   </div>
                 </div>
-                <div className="text-right flex-shrink-0">
+                <div className="text-right shrink-0">
                   <div className={`font-semibold text-xs md:text-sm ${
                     contribution.type === 'deposit' ? 'text-green-600' : 'text-red-600'
                   }`}>

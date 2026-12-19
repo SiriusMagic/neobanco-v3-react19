@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
+import { useState, useEffect } from 'react';
+import axios from '@/lib/localApi';
 import { Card } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
@@ -7,8 +7,7 @@ import { Shield, ArrowDownToLine, Lock, Plus, Eye } from 'lucide-react';
 import CardItem from '../components/CardItem';
 import TransferToCardDialog from '../components/TransferToCardDialog';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+const API = '/api';
 
 const Vault = () => {
   const [vault, setVault] = useState(null);
@@ -70,7 +69,7 @@ const Vault = () => {
           Bóveda Segura
         </h2>
         
-        <Card className="p-6 md:p-8 bg-gradient-to-br from-[#0284C7] to-[#0369A1] text-white relative overflow-hidden">
+        <Card className="p-6 md:p-8 bg-linear-to-br from-[#0284C7] to-[#0369A1] text-white relative overflow-hidden">
           {/* Background Pattern */}
           <div className="absolute inset-0 opacity-10">
             <div className="absolute top-0 right-0 w-64 h-64 bg-white rounded-full transform translate-x-32 -translate-y-32"></div>
