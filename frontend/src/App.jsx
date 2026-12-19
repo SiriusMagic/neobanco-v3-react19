@@ -5,6 +5,7 @@ import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import Sidebar from './components/Sidebar';
 import { Button } from './components/ui/button';
 import { Search, Menu } from 'lucide-react';
+import { Analytics } from '@vercel/analytics/react';
 
 // Cada página se descarga solo cuando se visita (carga inicial más rápida).
 const Home = lazy(() => import('./pages/Home'));
@@ -149,6 +150,7 @@ function App() {
           </Suspense>
         </main>
       </div>
+      <Analytics />
     </Router>
   );
 }
